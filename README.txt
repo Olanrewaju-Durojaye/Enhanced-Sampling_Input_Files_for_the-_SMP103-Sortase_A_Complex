@@ -36,8 +36,6 @@ deposited separately in Zenodo.
 
 SMP103_SrtA_Enhanced_Sampling_Inputs/
 |
-|-- README.txt
-|
 |-- Common_inputs/
 |   |-- index.ndx
 |   |-- md_pull.mdp
