@@ -97,12 +97,17 @@ pulling strategy.
 Steered molecular dynamics was first used to generate a dissociation pathway
 for SMP103 from SrtA. Configurations sampled along this pathway were
 subsequently selected to define umbrella-sampling windows distributed along
-the reaction coordinate.
+the reaction coordinate. Because configuration selection was performed
+independently from each replica-specific SMD pathway, the exact number and
+trajectory-frame identities of the resulting umbrella windows may differ
+among replicas.
 
 Each selected umbrella window was equilibrated before production umbrella
-sampling. The resulting biased simulations were subsequently combined using
-the weighted histogram analysis method (WHAM) to reconstruct the potential
-of mean force (PMF) along the peptide dissociation coordinate.
+sampling. Only successfully completed production umbrella windows were
+included in the corresponding WHAM analysis. The resulting biased simulations
+were subsequently combined using the weighted histogram analysis method
+(WHAM) to reconstruct the potential of mean force (PMF) along the peptide
+dissociation coordinate.
 
 Three independent enhanced-sampling calculations were performed to assess
 the reproducibility of the resulting dissociation free-energy profiles.
@@ -196,12 +201,13 @@ Each replica contains:
 
 configuratns_list.txt
 
-    Records the configurations selected from the corresponding SMD
-    dissociation pathway for construction of the umbrella-sampling windows.
+    Records the configurations identified along the corresponding
+    replica-specific SMD dissociation pathway for construction of the
+    umbrella-sampling windows.
 
-    Because each replica originates from an independent SMD calculation,
-    the specific trajectory-frame/configuration identifiers selected for
-    equivalent umbrella windows may differ among replicas.
+    Because each replica originates from an independent SMD trajectory,
+    both the number and trajectory-frame identifiers of the configurations
+    selected along the reaction coordinate may differ among replicas.
 
 
 distances_summary.txt
@@ -267,20 +273,19 @@ sampling replicas:
 
     - SMD trajectory (pull.xtc)
     - SMD production run-input file (pull.tpr)
-    - production umbrella-window run-input files
-      (umbrella_win*.tpr)
-    - umbrella-window restraint-force data
+    - production run-input files for successfully completed umbrella windows
+      included in PMF reconstruction (umbrella_win*.tpr)
+    - corresponding umbrella-window restraint-force data
       (umbrella_win*_pullf.xvg)
-    - umbrella-window reaction-coordinate data
+    - corresponding umbrella-window reaction-coordinate data
       (umbrella_win*_pullx.xvg)
     - PMF/WHAM analysis outputs
 
-These files provide the numerical and simulation data underlying the
-replicated umbrella-sampling and PMF analyses reported in the associated
-manuscript.
-
-Zenodo DOI:
-    TO BE ADDED
+The number of umbrella windows may differ among replicas because window
+configurations were selected independently from each replica-specific SMD
+dissociation pathway. Only successfully completed production windows included
+in the corresponding WHAM analysis are retained in the deposited
+replica-specific datasets.
 
 
 --------------------------------------------------------------------------------
