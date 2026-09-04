@@ -382,7 +382,7 @@ Publication citation:
 
 Enhanced-sampling Zenodo dataset:
 
-    To be added following deposition
+    DOI: https://doi.org/10.5281/zenodo.22108761
 
 
 --------------------------------------------------------------------------------
